@@ -1,0 +1,33 @@
+<div class="app-container dark-theme" id="app">
+  <!-- Interactive Lamp Design -->
+  <div class="lamp-wrapper" id="lampToggle">
+    <div class="lamp-wire"></div>
+    <div class="lamp-base"></div>
+    <div class="lamp-cord">
+      <div class="lamp-pull-knob"></div>
+    </div>
+  </div>
+  
+  <!-- Visual Cone of Light -->
+  <div class="light-cone"></div>
+
+  <!-- Main Authentication Card -->
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Switch on the light if it's too dark to read.</p>
+    
+    <form class="login-form" onsubmit="event.preventDefault(); alert('Logged in!');">
+      <div class="input-field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="name@domain.com" required />
+      </div>
+      
+      <div class="input-field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+      </div>
+      
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+  </div>
+</div>

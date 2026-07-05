@@ -1,0 +1,15 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const lampToggle = document.getElementById('lampToggle');
+  const appContainer = document.getElementById('app');
+
+  lampToggle.addEventListener('click', () => {
+    // Smoothly swap classes to shift custom CSS variables
+    if (appContainer.classList.contains('dark-theme')) {
+      appContainer.classList.remove('dark-theme');
+      appContainer.classList.add('light-theme');
+    } else {
+      appContainer.classList.remove('light-theme');
+      appContainer.classList.add('dark-theme');
+    }
+  });
+});

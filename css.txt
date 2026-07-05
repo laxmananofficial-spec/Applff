@@ -1,0 +1,169 @@
+:root {
+  --bg-surface: #0b0d10;
+  --card-bg: rgba(20, 24, 33, 0.8);
+  --text-title: #ffffff;
+  --text-muted: #717d96;
+  --border-ui: rgba(255, 255, 255, 0.08);
+  --accent-action: #3b82f6;
+  --lamp-color: #4b5563;
+  --light-opacity: 0;
+}
+
+/* Light Mode active properties mapping */
+.light-theme {
+  --bg-surface: #f3f4f6;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-title: #1f2937;
+  --text-muted: #4b5563;
+  --border-ui: rgba(0, 0, 0, 0.08);
+  --accent-action: #2563eb;
+  --lamp-color: #fbbf24;
+  --light-opacity: 0.15;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.app-container {
+  background-color: var(--bg-surface);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s ease;
+}
+
+/* Lamp Setup */
+.lamp-wrapper {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.lamp-wire {
+  width: 2px;
+  height: 80px;
+  background-color: #4b5563;
+}
+
+.lamp-base {
+  width: 40px;
+  height: 20px;
+  background-color: var(--lamp-color);
+  border-radius: 20px 20px 0 0;
+  transition: background-color 0.3s ease;
+}
+
+.lamp-cord {
+  width: 2px;
+  height: 50px;
+  background-color: #9ca3af;
+  position: relative;
+  transform-origin: top center;
+  transition: transform 0.1s ease-in-out;
+}
+
+.lamp-wrapper:active .lamp-cord {
+  transform: scaleY(1.2);
+}
+
+.lamp-pull-knob {
+  width: 8px;
+  height: 8px;
+  background-color: #6b7280;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -4px;
+  left: -3px;
+}
+
+/* Dramatic Light Cone Overlay */
+.light-cone {
+  position: absolute;
+  top: 100px;
+  width: 600px;
+  height: 100vh;
+  background: linear-gradient(to bottom, rgba(251, 191, 36, var(--light-opacity)), transparent);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+/* Login Card Structure */
+.login-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-ui);
+  padding: 2.5rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  backdrop-filter: blur(8px);
+  z-index: 5;
+  transition: all 0.4s ease;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.login-card h2 {
+  color: var(--text-title);
+  margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin: 0 0 2rem 0;
+  font-size: 0.9rem;
+}
+
+.input-field {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-field label {
+  color: var(--text-title);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.input-field input {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-ui);
+  background: transparent;
+  color: var(--text-title);
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.input-field input:focus {
+  border-color: var(--accent-action);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--accent-action);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
